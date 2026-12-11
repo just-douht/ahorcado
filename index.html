@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ahorcado</title>
+  <link rel="stylesheet" href="ahorcado.css">
+</head>
+<body>
+  <h1> Ahorcado</h1>
+  <p>Pista: <strong id="pista"></strong></p>
+
+  <!-- esto dibuja cada parte del monito, solo que aun esta oculto -->
+  <div id="dibujo">
+    <div class="parte horca-base"></div>
+    <div class="parte horca-poste"></div>
+    <div class="parte horca-techo"></div>
+    <div class="parte horca-cuerda"></div>
+    <div class="parte muneco cabeza"></div>
+    <div class="parte muneco cuerpo"></div>
+    <div class="parte muneco brazo-i"></div>
+    <div class="parte muneco brazo-d"></div>
+    <div class="parte muneco pierna-i"></div>
+    <div class="parte muneco pierna-d"></div>
+  </div>
+
+  <p>Errores: <strong id="errores">0</strong> / 6</p>
+  <div id="palabra"></div>
+  <div id="teclado"></div>
+  <p id="mensaje"></p>
+  <button id="btn-reiniciar">Nueva palabra</button>
+
+  <!-- esto conecta el codigo html con el js -->
+  <script src="ahorcado.js"></script>
+</body>
+</html>
