@@ -15,7 +15,7 @@ const MAX_ERRORES = 6;
 const letras = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
 // todas las palabras y sus pistas, hay un maximo de 6 erroees 
 
-// Elementos del DOM 
+// Elementos del DOM | el queryselector solo hagarra uno y el queryselectorall haagarra todo
 const elPista = document.querySelector('#pista'); // muuestra la pista
 const elPalabra = document.querySelector('#palabra'); // muestra la palabra w
 const elTeclado = document.querySelector('#teclado');
@@ -24,12 +24,13 @@ const elMensaje = document.querySelector('#mensaje');
 const botonReiniciar = document.querySelector('#btn-reiniciar'); // otra vez
 const partesMuneco = document.querySelectorAll('.muneco');   // las 6 partes
 
-// Estado del juego
+// Son las variables que cambian mientras juegas, la palabra actual, las letras que ya adivinaste, cuantos errores llevas y si la partida ya termino
 let secreta = '';
 let acertadas = [];
 let errores = 0;
 let terminado = false;
 
+// aqui reinicia todo ya que aqui inicia xddd, busca una palabra nueva con su pista nueva, reinicia los erores, las letras acertadas y tambien quita todo el muñequito 
 function iniciar() {
   const elegida = palabras[Math.floor(Math.random() * palabras.length)];
   secreta = elegida.palabra;
@@ -67,6 +68,7 @@ function dibujarPalabra() {
   elPalabra.textContent = texto.trim();
 }
 
+
 function elegirLetra(letra, boton) {
   if (terminado) return;
   boton.disabled = true;
@@ -91,14 +93,15 @@ function elegirLetra(letra, boton) {
   }
 }
 
+// esto termina declara el final del programa, no te deja presionar las letras, te muestra el mensaje de derrota o de victoria dpendiendo si ganaste o perdiste
 function terminar(texto) {
   terminado = true;
   elMensaje.textContent = texto;
-  // Desactivar todas las teclas restantes
+  // Desactivar todas las teclas que no se usaron
   elTeclado.querySelectorAll('button').forEach(b => b.disabled = true);
 }
 
-// Tambien se puede jugar con el teclado fisico (evento "keydown")
+// reconoce cualquier tecla que hayas presionado y la busca entre las letras y si es que oesta le hace click, si ya se uso la letra no hace nada
 document.addEventListener('keydown', function (evento) {
   const letra = evento.key.toUpperCase();
   const boton = elTeclado.querySelector('[data-letra="' + letra + '"]');
